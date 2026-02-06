@@ -1,0 +1,37 @@
+name: Submit Application
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Your name'
+        required: true
+        type: string
+      email:
+        description: 'Your email address'
+        required: true
+        type: string
+      resume_link:
+        description: 'Link to your resume (PDF, HTML, or LinkedIn)'
+        required: true
+        type: string
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Submit application
+        env:
+          B12_NAME: ${{ inputs.name }}
+          B12_EMAIL: ${{ inputs.email }}
+          B12_RESUME_LINK: ${{ inputs.resume_link }}
+        run: |
+          python3 submit_application.py
